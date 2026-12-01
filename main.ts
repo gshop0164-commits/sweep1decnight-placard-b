@@ -13,6 +13,9 @@ const ENTRY =
 const chars = [...ENTRY].length;
 if (chars < 1 || chars > 280) fail(`placard length ${chars} outside 1-280`);
 if (ENTRY.includes("\n")) fail("placard must be one line");
+// The card must name the object it catalogues, and end with a period.
+if (!ENTRY.includes("Microwave oven")) fail("placard must name the object");
+if (!ENTRY.endsWith(".")) fail("placard must end with a period");
 const sentences = ENTRY.split(".").filter((s) => s.trim().length > 0);
 if (sentences.length !== 1) fail("placard must be a single sentence");
 
